@@ -123,7 +123,7 @@ if len(selected_date_range) == 2:
         (filtered_data["Order Date"].dt.date >= start_date)
         & (filtered_data["Order Date"].dt.date <= end_date)
     ]
-    
+
 # Apply Lead-Time filter
 filtered_data = filtered_data[
     filtered_data["Shipping Lead Time"] <= selected_lead_threshold
@@ -155,7 +155,7 @@ col1, col2 = st.columns(2)
 
 with col1:
     st.metric(
-        "Total Shipments",
+        "Total Unique Orders",
         filtered_data["Order ID"].nunique()
     )
 
@@ -204,7 +204,7 @@ top_10_routes = filtered_route_analysis.head(10).copy()
 
 top_10_display = top_10_routes.rename(
     columns={
-        "Total_Shipments": "Total Shipments",
+        "Total_Shipments": "Unique Orders",
         "Average_Lead_Time": "Average Lead Time",
         "Lead_Time_Variability": "Lead Time Variability"
     }
@@ -229,7 +229,7 @@ bottom_10_routes = filtered_route_analysis.sort_values(
 
 bottom_10_display = bottom_10_routes.rename(
     columns={
-        "Total_Shipments": "Total Shipments",
+        "Total_Shipments": "Unique Orders",
         "Average_Lead_Time": "Average Lead Time",
         "Lead_Time_Variability": "Lead Time Variability"
     }
